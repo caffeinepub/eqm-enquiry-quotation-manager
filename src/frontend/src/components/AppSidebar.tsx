@@ -83,55 +83,47 @@ export default function AppSidebar({
       >
         {/* Header */}
         <div
-          className="flex items-center justify-between px-3 py-4 border-b"
+          className="border-b"
           style={{ borderColor: "oklch(var(--sidebar-border))" }}
         >
-          <div
-            className={cn(
-              "flex items-center gap-2 min-w-0 transition-all duration-300",
-              collapsed && "justify-center w-full",
-            )}
-          >
-            <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center flex-shrink-0">
-              <BarChart3 size={15} className="text-white" />
+          {collapsed ? (
+            /* Collapsed: logo centered, toggle below */
+            <div className="flex flex-col items-center gap-1 py-3 hidden md:flex">
+              <img
+                src="https://www.robustmaterials.com/images/logo/logo1.png"
+                alt="Logo"
+                className="w-8 h-8 object-contain"
+              />
+              <button
+                type="button"
+                onClick={onToggle}
+                data-ocid="sidebar.expand_button"
+                className="p-1 rounded-md hover:bg-sidebar-accent transition-colors"
+                style={{ color: "oklch(var(--sidebar-foreground) / 0.45)" }}
+                title="Expand sidebar"
+              >
+                <ChevronRight size={13} />
+              </button>
             </div>
-            {!collapsed && (
-              <div className="min-w-0">
-                <p className="text-sm font-bold text-sidebar-foreground tracking-wide truncate">
-                  EQM
-                </p>
-                <p
-                  className="text-xs truncate"
-                  style={{ color: "oklch(var(--sidebar-foreground) / 0.45)" }}
-                >
-                  Enquiry Manager
-                </p>
-              </div>
-            )}
-          </div>
-          {!collapsed && (
-            <button
-              type="button"
-              onClick={onToggle}
-              data-ocid="sidebar.toggle"
-              className="p-1.5 rounded-lg hover:bg-sidebar-accent transition-colors flex-shrink-0"
-              style={{ color: "oklch(var(--sidebar-foreground) / 0.5)" }}
-              title="Collapse sidebar"
-            >
-              <ChevronLeft size={15} />
-            </button>
-          )}
-          {collapsed && (
-            <button
-              type="button"
-              onClick={onToggle}
-              data-ocid="sidebar.expand_button"
-              className="hidden md:flex items-center justify-center w-full p-1.5 rounded-lg hover:bg-sidebar-accent transition-colors"
-              style={{ color: "oklch(var(--sidebar-foreground) / 0.5)" }}
-              title="Expand sidebar"
-            >
-              <ChevronRight size={15} />
-            </button>
+          ) : (
+            /* Expanded: logo centered, toggle absolutely positioned right */
+            <div className="relative flex items-center justify-center px-3 py-4">
+              <img
+                src="https://www.robustmaterials.com/images/logo/logo1.png"
+                alt="Logo"
+                className="h-10 w-auto max-w-[140px] object-contain"
+              />
+              <button
+                type="button"
+                onClick={onToggle}
+                data-ocid="sidebar.toggle"
+                className="absolute right-3 p-1.5 rounded-lg hover:bg-sidebar-accent transition-colors"
+                style={{ color: "oklch(var(--sidebar-foreground) / 0.45)" }}
+                title="Collapse sidebar"
+              >
+                <ChevronLeft size={15} />
+              </button>
+            </div>
           )}
         </div>
 
