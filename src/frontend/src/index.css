@@ -1,0 +1,212 @@
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0.985 0.003 250;
+    --foreground: 0.15 0.02 260;
+    --card: 1 0 0;
+    --card-foreground: 0.15 0.02 260;
+    --popover: 1 0 0;
+    --popover-foreground: 0.15 0.02 260;
+    --primary: 0.52 0.22 265;
+    --primary-foreground: 1 0 0;
+    --secondary: 0.94 0.008 250;
+    --secondary-foreground: 0.22 0.03 260;
+    --muted: 0.96 0.005 250;
+    --muted-foreground: 0.48 0.018 260;
+    --accent: 0.94 0.01 260;
+    --accent-foreground: 0.22 0.03 260;
+    --destructive: 0.55 0.22 28;
+    --destructive-foreground: 1 0 0;
+    --border: 0.91 0.006 250;
+    --input: 0.91 0.006 250;
+    --ring: 0.52 0.22 265;
+    --radius: 0.5rem;
+    --chart-1: 0.52 0.22 265;
+    --chart-2: 0.62 0.15 145;
+    --chart-3: 0.72 0.18 68;
+    --chart-4: 0.58 0.2 28;
+    --chart-5: 0.65 0.16 310;
+    --sidebar: 0.12 0.025 260;
+    --sidebar-foreground: 0.92 0.01 240;
+    --sidebar-primary: 0.52 0.22 265;
+    --sidebar-primary-foreground: 1 0 0;
+    --sidebar-accent: 0.18 0.03 260;
+    --sidebar-accent-foreground: 0.92 0.01 240;
+    --sidebar-border: 0.22 0.03 260;
+    --sidebar-ring: 0.52 0.22 265;
+    /* Status colors */
+    --status-pending: 0.72 0.18 68;
+    --status-sent: 0.52 0.22 265;
+    --status-approved: 0.62 0.15 145;
+    --status-rejected: 0.55 0.22 28;
+    --status-followup: 0.65 0.2 50;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body;
+    font-size: 14px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-display;
+  }
+}
+
+@layer components {
+  .status-badge-pending {
+    @apply bg-amber-100 text-amber-800 border border-amber-200;
+  }
+  .status-badge-sent {
+    @apply bg-blue-100 text-blue-800 border border-blue-200;
+  }
+  .status-badge-approved {
+    @apply bg-emerald-100 text-emerald-800 border border-emerald-200;
+  }
+  .status-badge-rejected {
+    @apply bg-red-100 text-red-800 border border-red-200;
+  }
+  .status-badge-followUp {
+    @apply bg-orange-100 text-orange-800 border border-orange-200;
+  }
+
+  .sidebar-nav-item {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors duration-150;
+    color: oklch(var(--sidebar-foreground) / 0.65);
+  }
+  .sidebar-nav-item:hover {
+    background: oklch(var(--sidebar-accent));
+    color: oklch(var(--sidebar-accent-foreground));
+  }
+  .sidebar-nav-item.active {
+    background: oklch(var(--sidebar-primary) / 0.18);
+    color: oklch(var(--sidebar-foreground));
+    font-weight: 600;
+    border-left: 3px solid oklch(var(--sidebar-primary));
+    padding-left: calc(0.75rem - 3px);
+  }
+
+  .stat-card {
+    @apply bg-card rounded-xl p-5 border border-border shadow-xs hover:shadow-md transition-shadow duration-200;
+  }
+
+  .table-sticky-col {
+    position: sticky;
+    background: white;
+    z-index: 1;
+  }
+  .table-sticky-col-shadow {
+    box-shadow: 2px 0 8px -2px rgba(0, 0, 0, 0.08);
+  }
+
+  .section-label {
+    @apply text-xs font-semibold uppercase tracking-wide text-muted-foreground border-b border-border pb-1.5 mb-1 col-span-2;
+  }
+}
+
+@layer utilities {
+  .animate-fade-in {
+    animation: fadeIn 0.2s ease-out;
+  }
+  .animate-slide-in {
+    animation: slideIn 0.25s ease-out;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Print styles */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  body {
+    background: white;
+    color: black;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 11px;
+  }
+  .print-container {
+    padding: 16px;
+  }
+  .print-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11px;
+  }
+  .print-table th {
+    background: #1e293b;
+    color: white;
+    padding: 8px 10px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .print-table td {
+    padding: 7px 10px;
+    border-bottom: 1px solid #e2e8f0;
+    vertical-align: top;
+  }
+  .print-table tr:nth-child(even) td {
+    background: #f8fafc;
+  }
+  .print-header {
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #1e293b;
+  }
+  .print-header h1 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 4px;
+  }
+  .print-header p {
+    font-size: 11px;
+    color: #64748b;
+  }
+}
+
+.print-only {
+  display: none;
+}
